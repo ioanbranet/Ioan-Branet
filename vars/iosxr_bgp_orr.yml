@@ -1,0 +1,36 @@
+device:
+  host: 192.0.2.10
+  username: cisco
+  password: cisco123
+  port: 22
+
+bgp:
+  asn: 65000
+  router_id: 10.255.0.1
+  graceful_restart: true
+  global_address_families:
+    - ipv4 unicast
+  neighbor_groups:
+    - name: RR-CLIENTS
+      description: RR clients with ORR
+      remote_as: 65000
+      update_source: Loopback0
+      address_families:
+        - afi_safi: ipv4 unicast
+          route_reflector_client: true
+          orr_group: CORE-ORR
+          route_policy_in: PASS-ALL
+          route_policy_out: PASS-ALL
+  neighbors:
+    - address: 10.10.10.2
+      description: PE2 RR client
+      use_neighbor_group: RR-CLIENTS
+    - address: 10.10.10.3
+      description: PE3 RR client
+      use_neighbor_group: RR-CLIENTS
+  orr_groups:
+    - name: CORE-ORR
+      location: 10.255.255.1
+      primary_address: 10.255.255.1
+      address_families:
+        - ipv4 unicast

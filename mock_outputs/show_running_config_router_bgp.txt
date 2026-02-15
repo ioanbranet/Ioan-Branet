@@ -1,0 +1,22 @@
+router bgp 65000
+ bgp router-id 10.255.0.1
+ neighbor-group RR-CLIENTS
+  remote-as 65000
+  update-source Loopback0
+  address-family ipv4 unicast
+   route-reflector-client
+   optimal-route-reflection group CORE-ORR
+  !
+ !
+ neighbor 10.10.10.2
+  use neighbor-group RR-CLIENTS
+ !
+ neighbor 10.10.10.3
+  use neighbor-group RR-CLIENTS
+ !
+ optimal-route-reflection group CORE-ORR
+  location 10.255.255.1
+  primary-address 10.255.255.1
+  address-family ipv4 unicast
+ !
+!
